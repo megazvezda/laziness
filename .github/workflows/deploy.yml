@@ -36,7 +36,7 @@ jobs:
           CGO_ENABLED: "0"
           GOOS: linux
           GOARCH: amd64
-        run: go build -trimpath -o myapp ./cmd/laziness/
+        run: go build -trimpath -o laziness ./cmd/laziness/
 
       - name: Configure SSH
         env:
@@ -53,13 +53,13 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
         run: |
           scp -o BatchMode=yes -o StrictHostKeyChecking=yes \
-            myapp "deploy@$VPS_HOST:/opt/myapp/myapp.new"
+            laziness "deploy@$VPS_HOST:/opt/laziness/laziness.new"
 
           ssh -o BatchMode=yes -o StrictHostKeyChecking=yes \
             "deploy@$VPS_HOST" '
               set -eu
-              chmod 755 /opt/myapp/myapp.new
-              mv -f /opt/myapp/myapp.new /opt/myapp/myapp
-              sudo -n /usr/bin/systemctl restart myapp.service
-              systemctl is-active --quiet myapp.service
+              chmod 755 /opt/laziness/laziness.new
+              mv -f /opt/laziness/laziness.new /opt/laziness/laziness
+              sudo -n /usr/bin/systemctl restart laziness.service
+              systemctl is-active --quiet laziness.service
             '
