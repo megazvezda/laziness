@@ -36,7 +36,7 @@ jobs:
           CGO_ENABLED: "0"
           GOOS: linux
           GOARCH: amd64
-        run: go build -trimpath -o myapp .
+        run: go build -trimpath -o myapp ./cmd/laziness/
 
       - name: Configure SSH
         env:
